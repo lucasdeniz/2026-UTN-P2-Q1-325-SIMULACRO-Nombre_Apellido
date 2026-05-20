@@ -6,27 +6,27 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
+        int opcion;
         ArrayList<Nave> naves = new ArrayList<>();
         Hangar hangar = new Hangar();
-        Nave nave = new Nave("Generica1", 5, 2022);
+
         Exploracion e = new Exploracion("Explora", 6, 2024,TipoMision.CONTACTO);
         Carguero c = new Carguero("Cargo", 3, 2020, 2000);
         CruceroEstelar ce = new CruceroEstelar("Crucero", 10, 2026,1500);
         
-        /*
-        java.util.Collections.sort(naves);
-        for(Nave n : naves){
-            System.out.println(n.mostrarNave());
-        }
-        */
-        hangar.agregarnave(nave);
-        hangar.agregarnave(c);
-        hangar.agregarnave(e);
-        hangar.agregarnave(ce);
-        hangar.agregarnave(e);
+        do{
+            opcion = hangar.mostrarMenu();
+            switch(opcion){
+                case 1: hangar.subMenuCrearNave();break;
+                case 2: System.out.println(hangar.mostrarNaves());break;
+                case 3: hangar.iniciarExploracion();break;
+                default : break;
+            }
+        }while(opcion != 7);
         
-        System.out.println(hangar.mostrarNaves());
-        hangar.iniciarExploracion();
-
+        
+        //hangar.subMenuCrearNave();
+        //System.out.println(hangar.mostrarNaves());
+        
     }
 }
